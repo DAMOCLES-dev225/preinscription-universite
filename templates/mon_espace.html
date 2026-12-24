@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon espace - NEW SCHOOL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#222;display:flex}
+aside{width:260px;min-height:100vh;background:#062a5e;color:#fff;position:fixed;left:0;top:0;bottom:0;padding:24px 0}
+.logo{display:flex;align-items:center;gap:12px;padding:0 22px 24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.logo .boite{border:2px solid #fff;border-radius:6px;padding:8px 10px;font-weight:bold;font-size:18px}
+.logo b{font-size:15px;display:block}
+.logo span{font-size:11px;color:#c7d5ea}
+nav{padding:18px 14px}
+nav a{display:flex;align-items:center;gap:12px;color:#dbe6f5;text-decoration:none;padding:12px;font-size:14px;border-radius:4px;margin-bottom:4px}
+nav a.actif,nav a:hover{background:#0d3d7d;color:#fff}
+nav svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;flex-shrink:0}
+.badge{background:#c0392b;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:auto}
+main{margin-left:260px;flex:1}
+.topbar{background:#fff;border-bottom:1px solid #dde3ea;padding:14px 30px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.cloche{position:relative;text-decoration:none;margin-right:18px;vertical-align:middle}
+.cloche svg{width:20px;height:20px;stroke:#062a5e;fill:none;stroke-width:1.8;vertical-align:middle}
+.cloche .badge{position:absolute;top:-9px;right:-13px;margin:0}
+.contenu{padding:28px 30px}
+h1{font-size:26px;margin:0 0 6px;color:#16283f}
+.sous{color:#667;font-size:13px;margin:0 0 24px}
+.grille{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+.carte{background:#fff;border:1px solid #dde3ea;border-radius:6px;padding:22px 24px;margin-bottom:22px}
+.carte h2{font-size:16px;margin:0 0 8px;color:#16283f}
+.ligne{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef1f5;font-size:14px}
+.ligne:last-child{border-bottom:none}
+.ligne span{color:#667}
+.valide{color:#1e7d32;font-weight:bold}
+.attente{color:#b26a00;font-weight:bold}
+.notif{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eef1f5;font-size:14px}
+.notif small{color:#889;white-space:nowrap}
+.notif.nonlue{font-weight:bold}
+.lien{color:#062a5e;font-size:13px;text-decoration:none}
+.bouton{display:inline-block;background:#062a5e;color:#fff;text-decoration:none;padding:10px 16px;border-radius:4px;font-size:14px;margin:12px 0}
+.doc{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef1f5;font-size:14px}
+.doc:last-child{border-bottom:none}
+footer{color:#889;font-size:12px;padding:6px 30px 24px;display:flex;justify-content:space-between}
+@media(max-width:800px){aside{display:none}main{margin-left:0}.grille{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><div class="boite">NS</div><div><b>NEW SCHOOL</b><span>Espace étudiant</span></div></div>
+  <nav>
+    <a class="actif" href="/mon-espace"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Tableau de bord</a>
+    <a href="/mon-dossier"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Mes documents</a>
+    <a href="/mon-dossier"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Notifications{% if nb_non_lues %}<span class="badge">{{ nb_non_lues }}</span>{% endif %}</a>
+    <a href="/deposer-recu"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>Déposer un reçu</a>
+    <a href="/deconnexion"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Déconnexion</a>
+  </nav>
+</aside>
+<main>
+  <div class="topbar">
+    <span>Espace étudiant</span>
+    <span>
+      <a class="cloche" href="/mon-dossier"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>{% if nb_non_lues %}<span class="badge">{{ nb_non_lues }}</span>{% endif %}</a>
+      {{ etudiant['prenoms'] }} {{ etudiant['nom'] }}
+    </span>
+  </div>
+  <div class="contenu">
+    <h1>Tableau de bord</h1>
+    <p class="sous">Année académique 2025-2026</p>
+    <div class="grille">
+      <div class="carte">
+        <h2>Notifications récentes</h2>
+        {% for n in notifications[:3] %}
+        <div class="notif {% if not n['lu'] %}nonlue{% endif %}"><span>{{ n['message'] }}</span><small>{{ n['date'][:10] }}</small></div>
+        {% else %}
+        <div class="notif"><span>Aucune notification pour le moment.</span></div>
+        {% endfor %}
+        <div class="ligne"><span>Statut du paiement</span>
+          {% if etudiant['paiement'] in ('Payé','Confirmé') %}<b class="valide">Validé</b>
+          {% else %}<b class="attente">{{ etudiant['paiement'] }}</b>{% endif %}
+        </div>
+        <div class="ligne"><span>Statut du dossier</span><b>{{ etudiant['statut'] }}</b></div>
+        {% if etudiant['paiement'] not in ('Payé','Confirmé') %}
+        <a class="bouton" href="/paiement">Déclarer mon paiement</a>
+        {% endif %}
+        <p><a class="lien" href="/mon-dossier">Voir toutes les notifications</a></p>
+      </div>
+      <div class="carte">
+        <h2>Mes informations</h2>
+        <div class="ligne"><span>Nom</span><b>{{ etudiant['prenoms'] }} {{ etudiant['nom'] }}</b></div>
+        <div class="ligne"><span>Filière</span><b>{{ etudiant['filiere'] }}</b></div>
+        <div class="ligne"><span>Niveau</span><b>{{ etudiant['niveau'] }}</b></div>
+        <div class="ligne"><span>Téléphone</span><b>{{ etudiant['telephone'] }}</b></div>
+      </div>
+    </div>
+    <div class="carte">
+      <h2>Documents</h2>
+      <div class="doc"><span>Reçu de paiement</span><a class="lien" href="/deposer-recu">Déposer</a></div>
+      <div class="doc"><span>Mes documents déposés</span><a class="lien" href="/mon-dossier">Voir</a></div>
+      <p><a class="lien" href="/mon-dossier">Voir tous mes documents</a></p>
+    </div>
+  </div>
+  <footer><span>© 2026 NEW SCHOOL - Tous droits réservés</span><span>Mentions légales &nbsp;·&nbsp; Confidentialité</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Préinscription enregistrée - NEW SCHOOL DWD</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+  body { background:#f4f6f9; }
+  header { background:#1a3a6b; color:#fff; padding:16px 30px; display:flex; justify-content:space-between; align-items:center; }
+  header .nom-ecole { font-size:20px; font-weight:bold; letter-spacing:1px; }
+  header nav a { color:#fff; text-decoration:none; margin-left:22px; font-size:15px; }
+  header nav a:hover { text-decoration:underline; }
+  .contenu { max-width:600px; margin:40px auto; padding:0 20px; }
+  .boite { background:#fff; border:1px solid #d9dee6; border-radius:6px; padding:30px; }
+  .coche { width:60px; height:60px; background:#e2f4e8; color:#1e7d46; border-radius:50%; font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+  h1 { color:#1a3a6b; font-size:22px; text-align:center; margin-bottom:8px; }
+  .intro { color:#555; font-size:14px; text-align:center; margin-bottom:24px; }
+  .recap { border-top:1px solid #e3e8f0; padding-top:18px; font-size:15px; }
+  .recap p { margin-bottom:9px; color:#222; }
+  .statut { background:#fdf1dc; border:1px solid #ecd9ac; color:#7a5410; padding:14px; border-radius:4px; margin-top:16px; font-size:14px; }
+  .boutons { text-align:center; margin-top:24px; }
+  .boutons a { display:inline-block; background:#1a3a6b; color:#fff; text-decoration:none; padding:11px 20px; border-radius:4px; font-size:14px; margin:0 5px; }
+  .boutons a.secondaire { background:#fff; color:#1a3a6b; border:1px solid #1a3a6b; }
+  footer { text-align:center; color:#888; font-size:13px; padding:25px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nom-ecole">NEW SCHOOL DWD</div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/formulaire">Préinscription</a>
+    <a href="/suivi">Suivre mon dossier</a>
+  </nav>
+</header>
+
+<div class="contenu">
+  <div class="boite">
+    <div class="coche">✓</div>
+    <h1>Préinscription enregistrée</h1>
+    <p class="intro">Merci, votre demande de préinscription a bien été reçue par l'administration.</p>
+
+    <div class="recap">
+      <p><b>Nom et prénoms :</b> {{ etudiant.nom_prenom }}</p>
+      <p><b>Téléphone :</b> {{ etudiant.telephone }}</p>
+      <p><b>Email :</b> {{ etudiant.email }}</p>
+      <p><b>Filière :</b> {{ etudiant.filiere }}</p>
+      <p><b>Niveau :</b> {{ etudiant.niveau }}</p>
+
+      <div class="statut">
+        <b>Statut de votre dossier : En attente.</b><br>
+        Votre dossier sera examiné par l'administration. Vous pourrez vérifier
+        son évolution à tout moment sur la page « Suivre mon dossier », avec
+        votre email ou votre numéro de téléphone.
+      </div>
+    </div>
+
+    <div class="boutons">
+      <a href="/suivi">Suivre mon dossier</a>
+      <a class="secondaire" href="/">Retour à l'accueil</a>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 NEW SCHOOL DWD — Tous droits réservés</footer>
+
+</body>
+</html>

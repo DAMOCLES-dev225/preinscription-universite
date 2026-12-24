@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon dossier - New School</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f4f5f7;color:#222}
+.sidebar{position:fixed;left:0;top:0;width:230px;height:100vh;background:#1b2a4a;color:#fff;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;padding:0 20px 22px;border-bottom:1px solid #2c3d63}
+.logo span{border:1px solid #fff;padding:6px 7px;font-weight:bold;font-size:14px}
+.logo b{font-size:14px;letter-spacing:1px}
+.logo small{display:block;color:#aeb9d0;font-size:11px;margin-top:2px}
+.menu{padding:16px 12px}
+.menu a{display:block;color:#d7deee;text-decoration:none;padding:10px 12px;font-size:14px;border-radius:4px;margin-bottom:2px}
+.menu a:hover{background:#24365e;color:#fff}
+.menu a.actif{background:#2c4470;color:#fff}
+.main{margin-left:230px}
+.topbar{background:#fff;border-bottom:1px solid #e2e4e8;padding:15px 28px;display:flex;justify-content:space-between;font-size:14px}
+.contenu{padding:28px;max-width:900px}
+h1{font-size:22px;font-weight:normal;margin-bottom:6px}
+.sous{color:#666;font-size:13px;margin-bottom:22px}
+.carte{background:#fff;border:1px solid #e2e4e8;border-radius:4px;padding:20px 22px;margin-bottom:18px}
+.carte h2{font-size:15px;margin-bottom:8px}
+.ligne{display:flex;padding:10px 0;border-top:1px solid #eef0f2;font-size:14px}
+.ligne span{width:200px;color:#666}
+.vert{color:#1e7d32}
+.rouge{color:#b3261e}
+.notif{padding:10px 0;border-top:1px solid #eef0f2;font-size:14px}
+.notif small{color:#888}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo"><span>NS</span><div><b>NEW SCHOOL</b><small>Espace étudiant</small></div></div>
+  <div class="menu">
+    <a href="/mon-espace">Tableau de bord</a>
+    <a href="/mon-dossier" class="actif">Mes documents</a>
+    <a href="/mon-dossier">Notifications</a>
+    <a href="/deposer-recu">Déposer un reçu</a>
+    <a href="/deconnexion">Déconnexion</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar"><span>Espace étudiant</span><b>{{ etudiant['nom'] }}</b></div>
+
+  <div class="contenu">
+    <h1>Mon dossier</h1>
+    <p class="sous">Informations et documents de votre inscription</p>
+
+    <div class="carte">
+      <h2>Informations personnelles</h2>
+      <div class="ligne"><span>Nom complet</span><b>{{ etudiant['nom'] }}</b></div>
+      <div class="ligne"><span>Téléphone</span><b>{{ etudiant['telephone'] }}</b></div>
+      <div class="ligne"><span>Email</span><b>{{ etudiant['email'] }}</b></div>
+      <div class="ligne"><span>Date de naissance</span><b>{{ etudiant['date_naissance'] }}</b></div>
+      <div class="ligne"><span>Nationalité</span><b>{{ etudiant['nationalite'] }}</b></div>
+    </div>
+
+    <div class="carte">
+      <h2>Scolarité</h2>
+      <div class="ligne"><span>Filière choisie</span><b>{{ etudiant['filiere'] }}</b></div>
+      <div class="ligne"><span>Niveau</span><b>{{ etudiant['niveau'] }}</b></div>
+      <div class="ligne"><span>Dernier diplôme</span><b>{{ etudiant['diplome'] }}</b></div>
+      <div class="ligne"><span>Année d'obtention</span><b>{{ etudiant['annee_obtention'] }}</b></div>
+      <div class="ligne"><span>Établissement d'origine</span><b>{{ etudiant['etablissement_origine'] }}</b></div>
+    </div>
+
+    <div class="carte">
+      <h2>Documents fournis</h2>
+      <div class="ligne"><span>Photo d'identité</span>{% if etudiant['photo_identite'] %}<b class="vert">Reçu</b>{% else %}<b class="rouge">Manquant</b>{% endif %}</div>
+      <div class="ligne"><span>Diplôme du Bac</span>{% if etudiant['photo_bac'] %}<b class="vert">Reçu</b>{% else %}<b class="rouge">Manquant</b>{% endif %}</div>
+      <div class="ligne"><span>Carte d'identité</span>{% if etudiant['carte_identite'] %}<b class="vert">Reçu</b>{% else %}<b class="rouge">Manquant</b>{% endif %}</div>
+      <div class="ligne"><span>Autre document</span>{% if etudiant['autre_document'] %}<b class="vert">Reçu</b>{% else %}<b class="rouge">Non fourni</b>{% endif %}</div>
+    </div>
+
+    <div class="carte">
+      <h2>Historique des notifications</h2>
+      {% for n in notifications %}
+      <div class="notif">{{ n['message'] }}<br><small>{{ n['date'] }}</small></div>
+      {% else %}
+      <p style="font-size:14px;color:#666">Aucune notification pour le moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

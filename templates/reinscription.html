@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réinscription</title>
+<style>
+body{margin:0;font-family:Arial;background:#eef3f8;color:#14304d}
+main{max-width:600px;margin:20px auto;padding:20px}
+.carte{background:white;border-radius:16px;padding:26px;box-shadow:0 8px 24px rgba(11,61,110,.1)}
+input,select{width:100%;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+.bouton{width:100%;padding:16px;background:linear-gradient(90deg,#1a6bb5,#0b3d6e);color:white;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.erreur{background:#ffe0e0;color:#b00000;padding:12px;border-radius:10px}
+.ok{background:#d4edda;color:#155724;padding:12px;border-radius:10px}
+</style></head>
+<body><main>
+<div class="carte">
+<h2> Réinscription - Année supérieure</h2>
+<p>Entre ton numéro de téléphone utilisé pour ta première inscription.</p>
+{% if request.args.get('ok') %}<div class="ok">✅ Réinscription enregistrée ! Va payer le même montant que la préinscription.</div>{% endif %}
+{% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+{% if not etudiant %}
+<form method="POST">
+<label>Téléphone</label>
+<input name="telephone" placeholder="Ex : 0700000000" required>
+<button class="bouton">RETROUVER MON DOSSIER →</button>
+</form>
+{% else %}
+<p><b>{{ etudiant['nom'] }} {{ etudiant['prenoms'] }}</b><br>
+Filière : <b>{{ etudiant['filiere'] }}</b> (elle ne change pas)<br>
+Niveau actuel : <b>{{ etudiant['niveau'] }}</b></p>
+<form method="POST" action="/reinscription/confirmer">
+<input type="hidden" name="telephone" value="{{ etudiant['telephone'] }}">
+<label>Ton niveau actuel</label>
+<select name="niveau_actuel" required>
+<option value="L1">L1</option><option value="L2">L2</option>
+<option value="L3">L3</option><option value="M1">M1</option>
+</select>
+<label>Ton niveau suivant</label>
+<select name="niveau_suivant" required>
+<option value="L2">L2</option><option value="L3">L3</option>
+<option value="M1">M1</option><option value="M2">M2</option>
+</select>
+<button class="bouton">CONFIRMER MA RÉINSCRIPTION →</button>
+</form>
+{% endif %}
+</div>
+<a href="/" style="display:block;text-align:center;margin-top:15px;color:#1a6bb5">← Retour à l'accueil</a>
+</main></body></html>

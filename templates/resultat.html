@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat de la demande</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Résultat de la demande</h1>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if etudiant %}
+        <p><b>Nom :</b> {{ etudiant.nom }}</p>
+        <p><b>Prénom :</b> {{ etudiant.prenom }}</p>
+        <p><b>Numéro de dossier :</b> {{ etudiant.numero_dossier }}</p>
+        <p><b>Filière choisie :</b> {{ etudiant.filiere }}</p>
+        <p><b>Statut de la demande :</b> {{ etudiant.statut }}</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Retour à l'accueil</a>
+</body>
+</html>

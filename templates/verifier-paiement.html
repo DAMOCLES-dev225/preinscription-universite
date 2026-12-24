@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Vérifier un paiement</title></head>
+<body style="font-family:Arial; margin:0;">
+<div style="background:#0B2A4A; color:white; padding:15px;"><b>NEW SCHOOL</b> | <a href="/" style="color:white;">Accueil</a></div>
+<div style="padding:20px; max-width:500px; margin:auto;">
+  <h2>Vérifier un paiement</h2>
+  <p>Entre ton numéro de téléphone et le code de ta transaction Wave / Orange Money.</p>
+  <form method="POST">
+    <label>Numéro de téléphone</label><br>
+    <input type="text" name="telephone" placeholder="Ex : 07 07 07 07 07" required style="width:100%; padding:10px; margin:5px 0 15px 0;"><br>
+    <label>Code de transaction</label><br>
+    <input type="text" name="code" placeholder="Ex : WV123456" required style="width:100%; padding:10px; margin:5px 0 15px 0;"><br>
+    <button type="submit" style="background:#0B4F8A; color:white; padding:12px 20px; border:none; border-radius:5px;">Vérifier</button>
+  </form>
+  {% if message %}
+    <p style="background:#e8f5e9; padding:15px; margin-top:20px;"><b>{{ message }}</b></p>
+  {% endif %}
+  <br><a href="/">Retour à l'accueil</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payer ma scolarité - NEW SCHOOL DWD</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #eef1f7; margin: 0; color: #222; }
+        header { background: #0a2547; color: white; padding: 22px 40px; }
+        header h2 { margin: 0; font-size: 28px; line-height: 1.1; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px 40px; }
+        h1 { text-align: center; color: #0a3d91; margin-bottom: 5px; }
+        .intro { text-align: center; margin-bottom: 30px; }
+        .cartes { display: flex; gap: 20px; flex-wrap: wrap; }
+        .carte { flex: 1; min-width: 220px; padding: 28px 18px; border-radius: 12px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+        .wave { background: #bfe3f7; color: #0a2547; }
+        .orange { background: #f97316; color: white; }
+        .mtn { background: #facc15; color: #222; }
+        .carte h3 { font-size: 27px; margin: 0 0 12px; }
+        .numero { font-size: 26px; font-weight: bold; margin: 12px 0; }
+        form { background: white; max-width: 760px; margin: 35px auto 0; padding: 28px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+        form h2 { color: #0a3d91; margin-top: 0; }
+        .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+        button { width: 100%; margin-top: 24px; padding: 15px; background: #0a4d9c; color: white; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #073a77; }
+        .note { text-align: center; font-size: 14px; margin-top: 16px; }
+        @media (max-width: 650px) { .grille { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>NEW SCHOOL<br>DWD</h2>
+    </header>
+
+    <div class="container">
+        <h1>Payer ma scolarité</h1>
+        {% if message %}<div style="background:#dcfce7;color:#166534;padding:12px;border-radius:10px;margin:15px 0;font-weight:bold;text-align:center">{{ message }}</div>{% endif %}
+        <p class="intro">Payez d’abord sur le numéro de l’école, puis remplissez le formulaire pour déclarer votre paiement.</p>
+
+        <div class="cartes">
+            <div class="carte wave">
+                <h3>Wave</h3>
+                <p>Payer via Wave</p>
+                <p class="numero">07 XX XX XX XX</p>
+            </div>
+            <div class="carte orange">
+                <h3>Orange Money</h3>
+                <p>Payer via Orange Money</p>
+                <p class="numero">07 XX XX XX XX</p>
+            </div>
+            <div class="carte mtn">
+                <h3>MTN Money</h3>
+                <p>Payer via MTN Money</p>
+                <p class="numero">05 XX XX XX XX</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            <h2>Détails du paiement</h2>
+            <div class="grille">
+                <div>
+                    <label>Moyen de paiement</label>
+                    <select name="moyen_paiement" required>
+                        <option value="Wave">Wave</option>
+                        <option value="Orange Money">Orange Money</option>
+                        <option value="MTN Money">MTN Money</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Montant payé (FCFA)</label>
+                    <input type="number" name="montant_paye" placeholder="Ex : 25000" required>
+                </div>
+                <div>
+                    <label>Numéro utilisé pour payer</label>
+                    <input type="tel" name="numero_paiement" placeholder="07 XX XX XX XX" required>
+                </div>
+                <div>
+                    <label>Référence de la transaction</label>
+                    <input type="text" name="reference_paiement" placeholder="Ex : REF123456789" required>
+                </div>
+            </div>
+            <button type="submit">Déclarer mon paiement</button>
+            <p class="note">Après votre déclaration, l’administration vérifiera le paiement avant de le valider.</p>
+        </form>
+    </div>
+</body>
+</html>

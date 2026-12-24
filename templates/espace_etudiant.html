@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace Étudiant - NEW SCHOOL</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7}
+nav{background:white;padding:15px 40px;display:flex;justify-content:space-between;align-items:center}
+nav b{color:#062a5e;font-size:22px}
+nav b span{color:#f97316}
+nav a{color:#062a5e;text-decoration:none;margin:0 15px;font-weight:bold}
+nav .actif{background:#062a5e;color:white;padding:10px 20px;border-radius:25px}
+.page{display:flex;max-width:1150px;margin:30px auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.gauche{flex:1;background:linear-gradient(160deg,#062a5e,#0a4a8a);color:white;padding:50px;position:relative}
+.gauche:before{content:"";position:absolute;left:-80px;bottom:-80px;width:230px;height:230px;background:#f97316;border-radius:50%}
+.etiquette{border:1px solid #7aa7d9;border-radius:20px;padding:6px 15px;font-size:12px;letter-spacing:2px}
+.gauche h1{font-size:44px;line-height:1.15}
+.gauche h1 span{color:#f59e0b}
+.gauche p{color:#cfe2f5;line-height:1.6}
+.avantage{margin:28px 0;position:relative;z-index:1}
+.avantage b{display:block;font-size:17px}
+.avantage small{color:#cfe2f5}
+.droite{flex:1;padding:50px 60px;text-align:center}
+.avatar{width:80px;height:80px;background:#e8eff8;border-radius:50%;margin:auto;font-size:42px;line-height:80px}
+.droite h2{color:#062a5e;font-size:32px;margin:15px 0 5px}
+.droite p{color:#555}
+label{display:block;text-align:left;font-weight:bold;color:#062a5e;margin:30px 0 8px}
+.tel{display:flex;border:2px solid #c9d9ee;border-radius:12px;overflow:hidden}
+.tel span{background:#f4f8fd;padding:15px;font-weight:bold}
+.tel input{flex:1;border:0;padding:15px;font-size:16px;outline:none}
+.erreur{background:#fde8e8;color:#c0392b;padding:12px;border-radius:10px}
+button{width:100%;background:#f97316;color:white;border:0;padding:17px;font-size:18px;font-weight:bold;border-radius:35px;margin-top:25px;cursor:pointer}
+.info{background:#eef3fa;text-align:left;padding:18px;border-radius:12px;margin-top:30px;color:#333}
+a{color:#f97316;font-weight:bold}
+@media(max-width:800px){.page{flex-direction:column;margin:10px}.gauche{display:none}nav a{display:none}nav .actif{display:inline-block}}
+</style>
+</head>
+<body>
+<nav>
+<b><span style="background:#f97316;color:white;padding:6px 9px;border-radius:8px">DWD</span> NEW SCHOOL</b>  <div>
+    <a href="/">Accueil</a><a href="/formulaire">S'inscrire</a>
+    <a href="/suivi">Suivre mon dossier</a>
+    <a class="actif" href="/espace-etudiant">👤 Espace Étudiant</a>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="gauche">
+    <span class="etiquette">● ESPACE ÉTUDIANT</span>
+    <h1>Bon retour<br>dans votre <span>espace</span></h1>
+    <p>Connectez-vous avec votre numéro de téléphone pour accéder à votre dossier, vos notifications et vos informations.</p>
+    <div class="avantage">🎓 <b>Votre dossier</b><small>Suivez votre préinscription 24h/24</small></div>
+    <div class="avantage">🔔 <b>Vos notifications</b><small>Validation et paiement en temps réel</small></div>
+    <div class="avantage">💳 <b>Votre paiement</b><small>Déclarez et suivez votre paiement</small></div>
+  </div>
+
+  <div class="droite">
+    <div class="avatar">👤</div>
+    <h2>Espace Étudiant</h2>
+    <p>Entrez votre numéro de téléphone<br>pour continuer.</p>
+    {% if erreur %}<p class="erreur">{{ erreur }}</p>{% endif %}
+    <form method="post">
+      <label>Numéro de téléphone</label>
+      <div class="tel"><span>🇨🇮 +225</span>
+        <input type="tel" name="telephone" placeholder="07 00 00 00 00" required>
+      </div>
+      <button type="submit">Entrer →</button>
+    </form>
+    <div class="info">🛡️ <b>Première connexion ?</b><br>
+      Utilisez le numéro donné lors de votre préinscription.</div>
+    <p>Pas encore de dossier ? <a href="/formulaire">Faire ma préinscription</a></p>
+    <p><small>🔒 Connexion sécurisée</small></p>
+  </div>
+</div>
+</body>
+</html>

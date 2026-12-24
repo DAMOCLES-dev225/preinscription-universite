@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>NEW SCHOOL DWD - Préinscription</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+  .hero{position:relative;height:480px;overflow:hidden;color:white;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .hero img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;}
+  .hero img.active{opacity:1;}
+  .hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,20,60,0.65);}
+  .hero-content{position:relative;z-index:2;padding:20px;}
+  .btn-bleu{background:#00A8E8;color:white;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold;}
+  .btn-blanc{background:white;color:#0B2A4A;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div style="background:#0B2A4A;color:white;padding:12px 25px;display:flex;justify-content:space-between;align-items:center;">
+  <div><span style="background:#00A8E8;padding:5px 8px;border-radius:5px;font-weight:bold;">NS</span> <b>NEW SCHOOL DWD</b></div>
+  <div>
+    <a href="/" style="color:white;margin:0 10px;text-decoration:none;">Accueil</a>
+    <a href="/formulaire" style="color:white;margin:0 10px;text-decoration:none;">S'inscrire</a>
+    <a href="/reinscription">Réinscription</a>
+    <a href="/suivi" style="color:white;margin:0 10px;text-decoration:none;">Suivre mon dossier</a>
+    <a href="/espace-etudiant" style="color:white;margin:0 10px;text-decoration:none;">Espace étudiant</a>
+    <a href="/login" style="background:#00A8E8;color:white;padding:7px 15px;border-radius:20px;text-decoration:none;">Admin</a>
+  </div>
+</div>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400" class="active">
+  <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400">
+  <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400">
+  <div class="hero-content">
+    <p style="color:#00CFFF;letter-spacing:2px;font-size:12px;font-weight:bold;">GROUPE 4 CYBER TEAM - RÉSEAU & SÉCURITÉ INFORMATIQUE</p>
+    <h1 style="font-size:38px;line-height:1.2;margin:15px 0;">Préinscription en ligne<br>Simple, Rapide & Sécurisée</h1>
+    <p style="margin-bottom:25px;">Fais ta préinscription depuis ton téléphone, sans te déplacer.<br>Suis ton dossier en temps réel.</p>
+    <a href="/formulaire" class="btn-bleu">Je m'inscris maintenant</a>
+    &nbsp;
+    <a href="/suivi" class="btn-blanc">Suivre mon dossier</a>
+  </div>
+</div>
+
+<div style="padding:30px;max-width:1000px;margin:auto;">
+  <h2 style="text-align:center;">Comment ça marche ?</h2>
+  <p style="text-align:center;">Trois étapes simples pour compléter ta préinscription.</p>
+  <div style="display:flex;gap:15px;margin-top:20px;">
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;text-align:center;box-shadow:0 2px 10px #ddd;"><div style="font-size:30px;"></div><h3>1. Je m'inscris</h3><p>Remplis le formulaire avec tes infos et ta filière.</p></div>
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;text-align:center;box-shadow:0 2px 10px #ddd;"><div style="font-size:30px;"></div><h3>2. Je suis mon dossier</h3><p>Suis ta demande avec ton numéro de téléphone.</p></div>
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;text-align:center;box-shadow:0 2px 10px #ddd;"><div style="font-size:30px;"></div><h3>3. Je paie</h3><p>Déclare ton paiement Wave ou Orange Money.</p></div>
+  </div>
+
+  <h2 style="text-align:center;margin-top:40px;">Nos Filières</h2>
+  <div style="display:flex;gap:15px;margin-top:20px;">
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;box-shadow:0 2px 10px #ddd;"><h3>Réseau & Sécurité</h3><p>Deviens expert en réseaux et cybersécurité.</p></div>
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;box-shadow:0 2px 10px #ddd;"><h3>Développement Web</h3><p>Apprends à créer des sites et des applications.</p></div>
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;box-shadow:0 2px 10px #ddd;"><h3>Gestion & Compta</h3><p>Maîtrise la gestion, la compta et la bureautique.</p></div>
+    <div style="background:white;padding:20px;border-radius:15px;flex:1;box-shadow:0 2px 10px #ddd;"><h3>Design & Multimédia</h3><p>Exprime ta créativité en design graphique.</p></div>
+  </div>
+</div>
+<!-- 3 BLOCS BLEUS EN BAS -->
+<div style="margin-top:40px;">
+  <h2 style="text-align:center;">Nos Espaces</h2>
+  <p style="text-align:center;">Accède rapidement à ton espace.</p>
+
+  <div style="display:flex; gap:15px; margin-top:20px;">
+    <div style="background:#0B4F8A; color:white; padding:20px; border-radius:15px; flex:1;">
+      <h3>Préinscription</h3>
+      <p>Remplir le formulaire de préinscription.</p>
+      <a href="/formulaire" style="color:white;">Remplir le formulaire</a><br>
+      <a href="/suivi" style="color:white;">Suivre mon dossier</a>
+    </div>
+
+    <div style="background:#0B4F8A; color:white; padding:20px; border-radius:15px; flex:1;">
+      <h3>Espace de paiement</h3>
+      <p>Payez vos frais d'inscription.</p>
+      <a href="/paiement" style="color:white;">Faire un paiement</a><br>
+      <a href="/verifier-paiement" style="color:white;">Vérifier un paiement</a>
+    </div>
+
+    <div style="background:#0B4F8A; color:white; padding:20px; border-radius:15px; flex:1;">
+      <h3>Espace de Suivi</h3>
+      <p>Déposez votre reçu ou consultez votre demande.</p>
+      <a href="/deposer-recu" style="color:white;">Déposer le reçu de paiement</a><br>
+      <a href="/resultat" style="color:white;">Résultat de la demande</a><br>
+      <a href="/retrouver-numero" style="color:white;">Retrouver son numéro de dossier</a>
+    </div>
+  </div>
+</div>
+<script>
+let imgs = document.querySelectorAll('.hero img');
+let i = 0;
+setInterval(()=>{
+  imgs[i].classList.remove('active');
+  i = (i+1) % imgs.length;
+  imgs[i].classList.add('active');
+}, 4000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Déposer le reçu</title></head>
+<body style="font-family:Arial; margin:0;">
+<div style="background:#0B2A4A; color:white; padding:15px;"><b>NEW SCHOOL</b> | <a href="/" style="color:white;">Accueil</a></div>
+<div style="padding:20px; max-width:500px; margin:auto;">
+  <h2>Déposer le reçu de paiement</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Numéro de téléphone du dossier</label><br>
+    <input type="text" name="telephone" required style="width:100%; padding:10px; margin:5px 0 15px 0;"><br>
+    <label>Photo du reçu</label><br>
+    <input type="file" name="recu" accept="image/*,.pdf" required style="margin:5px 0 15px 0;"><br>
+    <button type="submit" style="background:#0B4F8A; color:white; padding:12px 20px; border:none; border-radius:5px;">Envoyer le reçu</button>
+  </form>
+  {% if message %}<p style="background:#e8f5e9; padding:15px; margin-top:20px;"><b>{{ message }}</b></p>{% endif %}
+  <br><a href="/">Retour à l'accueil</a>
+</div>
+</body>
+</html>

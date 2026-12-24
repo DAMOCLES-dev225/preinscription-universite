@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Préeetudiants</title>
+<style>
+body{font-family: Arial, sans-serif; background:#f2f3f5; margin:0; padding:20px; color:#222}
+.top{background:#1a365d; color:white; padding:18px 25px; border-radius:8px; display:flex; justify-content:space-between; align-items:center}
+.top h1{margin:0; font-size:20px}
+.top a{color:white; text-decoration:none; font-size:14px; border:1px solid white; padding:7px 12px; border-radius:5px}
+.cards{display:flex; gap:15px; margin:20px 0}
+.card{background:white; flex:1; padding:15px; border-radius:8px; border:1px solid #ddd}
+.card small{color:#666; font-size:13px}
+.card b{font-size:24px; display:block; margin-top:5px}
+.box{background:white; padding:20px; border-radius:8px; border:1px solid #ddd}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th{text-align:left; background:#f7f8fa; padding:12px; border-bottom:2px solid #ddd; color:#1a365d}
+td{padding:12px; border-bottom:1px solid #eee}
+.badge{padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold}
+.valide{background:#e6f4ea; color:#137333}
+.attente{background:#fef7e0; color:#b06000}
+.paye{background:#e8f0fe; color:#1a56db}
+.doc{color:#1a56db; text-decoration:none; font-size:13px}
+.btn{padding:6px 10px; border-radius:5px; text-decoration:none; font-size:13px; border:1px solid #ddd; color:#222; background:#f7f8fa}
+.btn-v{ background:#137333; color:white; border-color:#137333}
+.btn-s{ background:white; color:#c00; border-color:#e0a0a0}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Préinscriptions - Administration</h1>
+  <a href="/">Retour au site</a>
+  <a href="/admin/reinscriptions"> Réinscriptions</a>
+</div>
+
+<div class="cards">
+  <div class="card"><small>Total</small><b>{{ etudiants|length }}</b></div>
+  <div class="card"><small>Validés</small><b>{{ etudiants|selectattr('statut','equalto','Validé')|list|length }}</b></div>
+  <div class="card"><small>En attente</small><b>{{ etudiants|selectattr('statut','equalto','En attente')|list|length }}</b></div>
+  <div class="card"><small>Payés</small><b>{{ etudiants|selectattr('paiement','equalto','Payé')|list|length }}</b></div>
+</div>
+
+<div class="box">
+<table>
+<tr>
+  <th>Nom</th><th>Téléphone</th><th>Filière</th><th>Niveau</th><th>Statut</th><th>Paiement</th><th>Documents</th><th>Actions</th>
+</tr>
+{% for i in etudiants %}
+<tr>
+  <td><b>{{ i.nom }}</b></td>
+  <td>{{ i.telephone }}</td>
+  <td>{{ i.filiere }}</td>
+  <td>{{ i.niveau }}</td>
+  <td>{% if i.statut == 'Validé' %}<span class="badge valide">Validé</span>{% else %}<span class="badge attente">En attente</span>{% endif %}</td>
+  <td>{% if i.paiement == 'Payé' %}<span class="badge paye">Payé</span>{% else %}{{ i.paiement }}{% endif %}</td>
+  <td>
+    {% if i.identite %}<a class="doc" href="/uploads/{{ i.identite }}">Identité</a><br>{% endif %}
+    {% if i.diplome %}<a class="doc" href="/uploads/{{ i.diplome }}">Diplôme</a><br>{% endif %}
+    {% if i.recu %}<a class="doc" href="/uploads/{{ i.recu }}">Reçu</a>{% endif %}
+  </td>
+  <td>
+    <a class="btn btn-v" href="/valider/{{ i.id }}">Valider</a>
+    <a class="btn btn-v" href="/update_paiement/{{ i.id }}">Marquer Payé</a>
+    <a class="btn btn-s" href="/supprimer/{{ i.id }}" onclick="return confirm('Supprimer ?')">Supprimer</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</body>
+</html>

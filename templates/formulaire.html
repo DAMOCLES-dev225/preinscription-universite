@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Préinscription - NEW SCHOOL DWD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#eef2f7}
+header{background:linear-gradient(90deg,#1a2a6c,#00c6ff);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+.container{max-width:850px;margin:30px auto;padding:0 20px}
+.progress{background:white;padding:15px 20px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.06);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.progress span{background:#f1f1f1;color:#888;padding:8px 16px;border-radius:20px;font-size:13px}
+.progress span.active{color:white;background:#1a2a6c}
+.form-card{background:white;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+h2{color:#1a2a6c;margin-bottom:5px}
+.subtitle{color:#666;margin-bottom:20px}
+h3{color:#0f4c8c;margin:25px 0 12px;border-left:4px solid #00b4ff;padding-left:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:600;margin-bottom:5px;font-size:14px}
+input,select{width:100%;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;margin-bottom:12px;background:#f8fafc}
+input:focus,select:focus{border-color:#1a2a6c;outline:none;background:#fff}
+.filieres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;background:linear-gradient(90deg,#1a2a6c,#00c6ff);color:#fff;border:none;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.filiere{border:2px solid #eee;border-radius:12px;padding:15px;cursor:pointer;text-align:center}
+.filiere input{display:none}
+.filiere:has(input:checked){border-color:#00b4ff;background:#eaf7ff}
+.btn{width:100%;background:#00b4ff;color:white;border:none;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:20px}
+.secure{text-align:center;color:#888;font-size:13px;margin-top:15px}
+@media(max-width:600px){.row,.filieres{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="/static/images/logo.png" style="height:45px; border-radius:10px; vertical-align:middle;"> <b style="margin-left:10px;">NEW SCHOOL BWD</b><a href="/">← Retour Accueil</a></header>
+
+<div class="container">
+  <div class="progress"><span class="active">1. Infos</span><span>2. Parcours</span><span>3. Filière</span><span>4. Documents à Fournir</span></div>
+
+  <div class="form-card">
+    <h2>Formulaire de Préinscription</h2>
+    <p class="subtitle">Remplis ce formulaire pour rejoindre NEW SCHOOL DWD - Année 2026-2027</p>
+
+    <form method="POST" action="/formulaire" enctype="multipart/form-data" >
+      <h3>Informations personnelles</h3>
+      <div class="row">
+        <div><label>Nom *</label><input type="text" name="nom" placeholder="Ex : Kouadio" required></div>
+        <div><label>Prénoms *</label><input type="text" name="prenoms" placeholder="Ex : Aya Marie" required></div>
+      </div>
+      <div class="row">
+        <div><label>Téléphone *</label><input type="tel" name="telephone" placeholder="07 08 12 34 56" required></div>
+        <div><label>Email *</label><input type="email" name="email" placeholder="ex@email.com" required></div>
+      </div>
+      <div class="row">
+        <div><label>Date de naissance</label><input type="date" name="date_naissance"></div>
+        <div><label>Nationalité</label><input type="text" name="nationalite" placeholder="Ivoirienne"></div>
+      </div>
+
+      <h3>Parcours scolaire</h3>
+      <div class="row">
+        <div><label>Dernier diplôme *</label>
+          <select name="diplome" required>
+            <option value="">Sélectionner...</option>
+            <option>BEPC</option><option>BAC</option><option>BTS</option><option>Licence</option>
+          </select>
+        </div>
+        <div><label>Année *</label><input type="text" name="annee" placeholder="2025" required></div>
+      </div>
+      <label>Établissement d'origine</label>
+      <input type="text" name="etablissement" placeholder="Ex : Lycée Classique d'Abidjan">
+
+      <h3>Choix de filière</h3>
+      <label>Choix de filière</label>
+<select name="filiere" required>
+  <option value="" disabled selected>Sélectionner...</option>
+  <option value="Réseau & Sécurité">Réseau & Sécurité</option>
+  <option value="Développement Web">Développement Web</option>
+  <option value="Cybersécurité">Cybersécurité</option>
+  <option value="Math Info">Math Info</option>
+  <option value="Droit">Droit</option>
+  <option value="Droit des Affaires">Droit des Affaires</option>
+  <option value="Logistique">Logistique</option>
+  <option value="Transport Logistique">Transport Logistique</option>
+  <option value="Comptabilité">Comptabilité</option>
+  <option value="Gestion Commerciale">Gestion Commerciale</option>
+  <option value="Marketing Digital">Marketing Digital</option>
+  <option value="Ressources Humaines">Ressources Humaines</option>
+  <option value="Design">Design</option>
+  <option value="Gestion & Compta">Gestion & Compta</option>
+  <option value="Anglais">Anglais</option>
+</select>
+
+      <label>Niveau</label>
+      <select name="niveau"><option>1ère Année</option><option>2ème Année</option><option>3ème Année</option></select>
+
+      <h3>Documents à fournir</h3>
+
+<div>
+  <label>Photo d'identité *</label><br>
+  <input type="file" name="photo_identite" accept="image/*" required>
+</div><br>
+
+<div>
+  <label>Photo du Bac / Diplôme *</label><br>
+  <input type="file" name="photo_bac" accept="image/*,.pdf" required>
+</div><br>
+
+<div>
+  <label>Photo de la Carte d'Identité / CNI *</label><br>
+  <input type="file" name="carte_identite" accept="image/*,.pdf" required>
+</div><br>
+
+<button type="submit" class="btn">Envoyer ma préinscription</button>
+
+<p class="secure">🔒 Vos informations sont confidentielles et ne seront jamais partagées.</p>
+</form>
+</div>
+</div>
+</body>
+</html>

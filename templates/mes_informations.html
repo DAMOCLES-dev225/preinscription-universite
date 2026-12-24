@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes informations - NEW SCHOOL</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7;display:flex}
+aside{width:250px;min-height:100vh;background:#062a5e;color:white;padding:25px 18px;display:flex;flex-direction:column}
+.logo{font-size:20px;font-weight:bold;margin-bottom:35px}
+aside a{color:#dbe9fa;text-decoration:none;padding:13px 15px;border-radius:10px;margin:4px 0;display:block}
+aside a.actif{background:white;color:#062a5e;font-weight:bold}
+.bas{margin-top:auto}
+.aide{border:1px solid #2b5b96;border-radius:14px;padding:16px;margin-top:15px}
+main{flex:1;padding:30px 40px}
+h1{color:#062a5e;font-size:34px;margin:10px 0 5px}
+.sous{color:#555;margin-bottom:25px}
+.carte{background:white;border-radius:18px;padding:28px;margin-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.profil{display:flex;align-items:center;gap:22px}
+.avatar{width:90px;height:90px;border-radius:50%;background:#062a5e;color:white;font-size:32px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:4px solid #f97316}
+.filiere{background:#fff1e5;color:#c75b06;padding:6px 14px;border-radius:20px;font-weight:bold}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.champ{background:#f6f9fd;border:1px solid #e2ebf6;border-radius:14px;padding:18px}
+.champ small{color:#667;display:block;margin-bottom:6px}
+.champ b{color:#062a5e;font-size:17px}
+.badge{background:#d9f7e3;color:#15803d;padding:5px 14px;border-radius:16px;font-weight:bold}
+footer{color:#666;display:flex;justify-content:space-between;font-size:14px}
+@media(max-width:850px){aside{display:none}main{padding:20px}.grille{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><span style="background:#f97316;color:white;padding:8px 10px;border-radius:10px">DWD</span> NEW SCHOOL</div>
+  <a href="/mon-espace">🏠 Accueil</a>
+  <a href="/mon-dossier">📁 Mon dossier</a>  <a href="/paiement">💳 Déclarer mon paiement</a>
+  <a class="actif" href="/mes-informations">👤 Mes informations</a>
+  <div class="bas">
+    <a href="#">❓ Aide</a>
+    <a href="/deconnexion-etudiant">↩ Déconnexion</a>
+    <div class="aide">🎧 <b>Une question ?</b><br><small>Contactez-nous</small><br><br>Assistance →</div>
+  </div>
+</aside>
+
+<main>
+  <span>Espace étudiant &nbsp;›&nbsp; <b>Mes informations</b></span>
+  <h1>Mes informations</h1>
+  <p class="sous">Les informations enregistrées lors de votre préinscription.</p>
+
+  <div class="carte profil">
+    <div class="avatar">{{ etudiant['prenoms'][0] }}{{ etudiant['nom'][0] }}</div>
+    <div>
+      <h2 style="color:#062a5e;margin:0 0 8px">{{ etudiant['prenoms'] }} {{ etudiant['nom'] }}</h2>
+      <span class="filiere">🎓 {{ etudiant['filiere'] }} - {{ etudiant['niveau'] }}</span>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3 style="color:#062a5e">👤 Informations personnelles</h3>
+    <div class="grille">
+      <div class="champ"><small>Nom</small><b>{{ etudiant['nom'] }}</b></div>
+      <div class="champ"><small>Prénoms</small><b>{{ etudiant['prenoms'] }}</b></div>
+      <div class="champ"><small>Numéro de téléphone</small><b>+225 {{ etudiant['telephone'] }}</b></div>
+      <div class="champ"><small>Matricule</small><b>NEW SCHOOL-2026-{{ '%04d'|format(etudiant['id']) }}</b></div>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3 style="color:#062a5e">🎓 Informations académiques</h3>
+    <div class="grille">
+      <div class="champ"><small>Filière</small><b>{{ etudiant['filiere'] }}</b></div>
+      <div class="champ"><small>Niveau</small><b>{{ etudiant['niveau'] }}</b></div>
+      <div class="champ"><small>Statut du dossier</small><span class="badge">✓ {{ etudiant['statut'] }}</span></div>
+      <div class="champ"><small>Paiement</small><b>{{ etudiant['paiement'] }}</b></div>
+    </div>
+  </div>
+
+  <footer><span>© 2026 NEW SCHOOL — Tous droits réservés</span>
+  <span>Mentions légales &nbsp;•&nbsp; Confidentialité</span></footer>
+</main>
+</body>
+</html>
